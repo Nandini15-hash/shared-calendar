@@ -21,6 +21,8 @@ Prompting approach: give the full requirements first, build in small verifiable 
 | 8 | Both users had the same color | Color came from a hash of the email, and two emails collided | Assigned colors by position in the sorted list of owners |
 | 9 | Claude offered to "book anyway" over an overlap | Nothing told the model the backend refuses overlaps | Wrote `SKILL.md` rules: never offer overlapping bookings, only offer the returned alternatives |
 | 10 | API key shared in a chat | Pasted while debugging | Generated new keys and updated `.env.local`, Vercel, and the Claude connector |
+| 11 | Claude could not move or cancel "Sync" | The edit and remove tools find events by partial title, so "Sync" matched both "Design Sync" and "Sync", and the server refused to pick one | Used the full title ("Design Sync"). Safe behavior (never edits the wrong event); a future version should also match by time, or list the matches and ask which one |
+| 12 | Google sign-in failed on the new Vercel domain (redirect_uri error) | The app was redeployed on a new domain that was not in the OAuth client's authorized redirect URIs | Added `https://shared-calendar-sand-five.vercel.app/api/auth/callback/google` in Google Cloud, then updated the README and both Claude connector URLs |
 
 Timezone handling: all comparisons use absolute instants (luxon), so IST and UTC inputs are comparable. Slot suggestions are computed in `Asia/Kolkata`. A unit test confirms 14:00 IST overlaps 08:30–09:30 UTC.
 
