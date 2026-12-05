@@ -2,8 +2,8 @@
 
 Multi-user shared Google Calendar with timezone-aware conflict detection, alternative-slot suggestions, a Next.js web UI, and an MCP server so Claude can add, move, and cancel events by voice or text.
 
-- **Live app:** https://shared-calendar-orcin.vercel.app
-- **MCP endpoint:** https://shared-calendar-orcin.vercel.app/api/mcp
+- **Live app:** https://shared-calendar-sand-five.vercel.app
+- **MCP endpoint:** https://shared-calendar-sand-five.vercel.app/api/mcp
 - **Stack:** Next.js (App Router) on Vercel, MongoDB Atlas, Google Calendar API, `mcp-handler` (Streamable HTTP MCP), Auth.js (Google sign-in)
 
 ## How it works
